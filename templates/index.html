@@ -1,1 +1,53 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sharma General Store</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Sharma General Store</h1>
+    <p>Your Trusted Local Store</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/orders">View Orders</a>
+</nav>
+
+<div class="container">
+
+    <h2>Place Your Order</h2>
+
+    <form action="/order" method="POST">
+
+        <label>Customer Name:</label>
+        <input type="text" name="customer"
+        placeholder="Enter your name" required>
+
+        <label>Product Name:</label>
+        <input type="text" name="product"
+        placeholder="Enter product name" required>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity"
+        min="1" placeholder="Enter quantity" required>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+</div>
+
+<footer>
+    © 2026 Sharma General Store
+</footer>
+
+</body>
+</html>
+
