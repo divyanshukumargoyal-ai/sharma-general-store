@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Sharma General Store</h1>
+</header>
+
+<div class="container">
+
+    <h2>Add New Product</h2>
+
+    <form method="POST">
+
+        <label>Product Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Product Price:</label>
+        <input type="number" name="price"
+        step="0.01" min="0" required>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity"
+        min="0" required>
+
+        <button type="submit">Save Product</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
