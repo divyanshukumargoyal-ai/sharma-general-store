@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goyal General Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="#home">🛒 Goyal <span>General Store</span></a>
+      <button class="menu" onclick="toggleMenu()">☰</button>
+      <nav id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="tag">YOUR TRUSTED LOCAL STORE</p>
+          <h1>Everything you need,<br><span>right at your doorstep.</span></h1>
+          <p class="hero-text">Daily groceries and household essentials at affordable prices. Simple shopping, friendly service.</p>
+          <div class="buttons">
+            <a class="btn primary" href="#products">View Products</a>
+            <a class="btn secondary" href="#contact">Contact Us</a>
+          </div>
+          <div class="features">
+            <div>✓ Quality Products</div><div>✓ Fair Prices</div><div>✓ Friendly Service</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="cart-icon">🛍️</div>
+          <h3>Goyal General Store</h3>
+          <p>Fresh • Reliable • Affordable</p>
+          <div class="offer">Special offers available in store!</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="tag">OUR PRODUCTS</p><h2>Popular Products</h2></div>
+          <p>Everyday essentials for your home.</p>
+        </div>
+        <div class="products">
+          <article class="product"><div class="product-img">🌾</div><h3>Premium Rice</h3><p>1 KG Pack</p><strong>₹50</strong><button onclick="order('Premium Rice - 5 KG')">Order</button></article>
+          <article class="product"><div class="product-img">🌾</div><h3>Wheat Flour</h3><p>1 KG Pack</p><strong>₹50</strong><button onclick="order('Wheat Flour - 5 KG')">Order</button></article>
+          <article class="product"><div class="product-img">🍚</div><h3>Sugar</h3><p>1 KG Pack</p><strong>₹50</strong><button onclick="order('Sugar - 1 KG')">Order</button></article>
+          <article class="product"><div class="product-img">🫗</div><h3>Cooking Oil</h3><p>1 Litre</p><strong>₹120</strong><button onclick="order('Cooking Oil - 1 Litre')">Order</button></article>
+          <article class="product"><div class="product-img">🧂</div><h3>Salt</h3><p>1 KG Pack</p><strong>₹25</strong><button onclick="order('Salt - 1 KG')">Order</button></article>
+          <article class="product"><div class="product-img">🧼</div><h3>Household Items</h3><p>Daily essentials</p><strong>From ₹30</strong><button onclick="order('Household Items')">Enquire</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container about-grid">
+        <div class="about-art">🏪</div>
+        <div>
+          <p class="tag">ABOUT US</p>
+          <h2>Your neighbourhood store you can trust.</h2>
+          <p>Goyal General Store provides everyday grocery and household essentials with a focus on quality, value and friendly service.</p>
+          <div class="stats"><div><b>100+</b><span>Products</span></div><div><b>Daily</b><span>Fresh Stock</span></div><div><b>Best</b><span>Service</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="section-head"><div><p class="tag">CONTACT</p><h2>Visit or contact us</h2></div></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>📍 Shop Address</h3><p>Sharma General Store<br>Your Local Market, Jaipur, Rajasthan</p>
+            <h3>📞 Phone</h3><p>+918955901804</p>
+            <h3>🕘 Opening Hours</h3><p>Monday – Sunday<br>8:00 AM – 9:00 PM</p>
+          </div>
+          <form onsubmit="sendMessage(event)">
+            <input id="name" placeholder="Your Name" required>
+            <input id="phone" placeholder="Mobile Number" required>
+            <textarea id="message" rows="5" placeholder="What would you like to enquire about?" required></textarea>
+            <button class="btn primary" type="submit">Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer"><div><b>🛒 Goyal General Store</b><p>Your trusted local store.</p></div><p>© 2026 Goyal General Store. All rights reserved.</p></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
