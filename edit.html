@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Order</title>
+</head>
+<body>
+
+    <h1>Edit Customer Order</h1>
+
+    <form action="/update/{{ order[0] }}" method="POST">
+
+        <label>Customer Name:</label>
+        <input type="text" name="customer"
+               value="{{ order[1] }}" required>
+
+        <br><br>
+
+        <label>Product Name:</label>
+        <input type="text" name="product"
+               value="{{ order[2] }}" required>
+
+        <br><br>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity"
+               value="{{ order[3] }}" min="1" required>
+
+        <br><br>
+
+        <button type="submit">Update Order</button>
+
+    </form>
+
+</body>
+</html>

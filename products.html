@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Products</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+    <a href="/cart">View Cart</a>
+</head>
+<body>
+
+<header>
+    <h1>Sharma General Store</h1>
+</header>
+
+<div class="container">
+
+    <h2>All Products</h2>
+
+<form action="/products" method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Product..."
+        value="{{ search }}"
+    >
+
+    <button type="submit">Search</button>
+
+    <a class="btn" href="/products">Show All</a>
+
+</form>
+
+
+    <a class="btn" href="/add_product">Add New Product</a>
+
+    <br><br>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+        {% if products %}
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product[0] }}</td>
+            <td>{{ product[1] }}</td>
+            <td>₹{{ product[2] }}</td>
+            <td>{{ product[3] }}</td>           
+<td>
+    <a class="btn" href="/edit_product/{{ product[0] }}">
+        Edit
+    </a>
+
+    <form action="/delete_product/{{ product[0] }}"
+    method="POST" style="display:inline;">
+        <button type="submit">Delete</button>
+    </form>
+    <form action="/add_to_cart/{{ product[0] }}"
+              method="POST" style="display:inline;">
+            <button type="submit">Add to Cart</button>
+        </form>
+</td>
+
+        </tr>
+        {% endfor %}
+        {% else %}
+<tr>
+    <td colspan="5">No Product Found!</td>
+</tr>
+{% endif %}
+
+    </table>
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>
