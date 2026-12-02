@@ -392,9 +392,9 @@ def delete_order(id):
 
     return redirect("/orders")
 
+create_table()
 
 if __name__ == "__main__":
-    create_table()
     app.run(debug=True)
 
 
