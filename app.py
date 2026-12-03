@@ -53,13 +53,6 @@ def admin_login():
 def admin_logout():
     session.pop("admin_logged_in", None)
     return redirect("/admin_login")
-
-
-
-@app.route("/admin_logout")
-def admin_logout():
-    session.pop("admin_logged_in", None)
-    return redirect("/admin_login")
     return sqlite3.connect("store.db")
 
 
