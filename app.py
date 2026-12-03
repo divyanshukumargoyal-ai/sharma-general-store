@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, request, redirect, session
+from flask import Flask, render_template, request, redirect, session, jsonify
 from werkzeug.utils import secure_filename
 from functools import wraps
 import sqlite3
@@ -47,6 +47,7 @@ def admin_login():
         )
 
     return render_template("admin_login.html")
+
 
 
 @app.route("/admin_logout")
@@ -126,17 +127,58 @@ def order():
     return redirect("/orders")
 
 
+
 @app.route("/orders")
+@admin_required
 def show_orders():
     con = connect_db()
     cur = con.cursor()
 
-    cur.execute("SELECT * FROM orders")
+    cur.execute("SELECT * FROM orders ORDER BY id DESC")
     orders = cur.fetchall()
+
+    cur.execute("SELECT COALESCE(MAX(id), 0) FROM orders")
+    latest_order_id = cur.fetchone()[0]
 
     con.close()
 
-    return render_template("orders.html", orders=orders)
+    return render_template(
+        "orders.html",
+        orders=orders,
+        latest_order_id=latest_order_id
+    )
+
+
+@app.route("/new_orders")
+@admin_required
+def new_orders():
+    after_id = request.args.get("after", 0, type=int)
+
+    con = connect_db()
+    cur = con.cursor()
+
+    cur.execute("""
+        SELECT id, customer, product, quantity
+        FROM orders
+        WHERE id > ?
+        ORDER BY id ASC
+    """, (after_id,))
+
+    orders = cur.fetchall()
+    con.close()
+
+    return jsonify({
+        "orders": [
+            {
+                "id": o[0],
+                "customer": o[1],
+                "product": o[2],
+                "quantity": o[3]
+            }
+            for o in orders
+        ]
+    })
+
 
 # Add Product Page
 
