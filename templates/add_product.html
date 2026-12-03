@@ -1,39 +1,50 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Add Product</title>
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Goyal Kirana Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
 <header>
     <h1>Goyal Kirana Store</h1>
+    <p>Add New Product</p>
 </header>
 
-<div class="container">
+<nav>
+    <a href="/">Home</a>
+    <a href="/products">Products</a>
+    <a href="/cart">My Cart</a>
+</nav>
 
+<div class="container">
     <h2>Add New Product</h2>
 
-    <form method="POST">
+    <form action="/add_product" method="POST" enctype="multipart/form-data">
 
-        <label>Product Name:</label>
-        <input type="text" name="name" required>
+        <label>Product Name</label>
+        <input type="text" name="name" placeholder="Enter product name" required>
 
-        <label>Product Price:</label>
-        <input type="number" name="price"
-        step="0.01" min="0" required>
+        <label>Price (₹)</label>
+        <input type="number" name="price" step="0.01" placeholder="Enter price" required>
 
-        <label>Quantity:</label>
-        <input type="number" name="quantity"
-        min="0" required>
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="0" placeholder="Enter quantity" required>
 
-        <button type="submit">Save Product</button>
+        <label>Product Photo</label>
+        <input type="file" name="image" accept="image/*">
+
+        <button type="submit">Add Product</button>
 
     </form>
-
 </div>
+
+<footer>
+    © 2026 Goyal Kirana Store
+</footer>
 
 </body>
 </html>
