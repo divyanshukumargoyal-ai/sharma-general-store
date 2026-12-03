@@ -40,7 +40,7 @@ def create_table():
 
     con.commit()
     con.close()
-        cur.execute("PRAGMA table_info(products)")
+    cur.execute("PRAGMA table_info(products)")
     columns = [column[1] for column in cur.fetchall()]
 
     if "image" not in columns:
