@@ -17,42 +17,152 @@
 <nav>
     <a href="/">Home</a>
     <a href="/orders">View Orders</a>
+    <a href="/admin_logout">Logout</a>
 </nav>
 
 <div class="container">
 
     <h2>All Customer Orders</h2>
 
+    <h3 id="notification">
+        🔔 New Order Alerts: <span id="newCount">0</span>
+    </h3>
+
+    <button id="enableSound" type="button">
+        Enable Order Sound 🔊
+    </button>
+
+    <p id="soundStatus">Sound बंद है। पहले ऊपर बटन दबाएँ।</p>
+
     <table>
-        <tr>
-            <th>ID</th>
-            <th>Customer</th>
-            <th>Product</th>
-            <th>Quantity</th>
-            <th>Action</th>
-        </tr>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Action</th>
+            </tr>
+        </thead>
 
-        {% for order in orders %}
-        <tr>
-            <td>{{ order[0] }}</td>
-            <td>{{ order[1] }}</td>
-            <td>{{ order[2] }}</td>
-            <td>{{ order[3] }}</td>
-            <td>
-                <a class="btn"
-                href="/edit/{{ order[0] }}">Edit</a>
+        <tbody id="ordersBody">
+            {% for order in orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[2] }}</td>
+                <td>{{ order[3] }}</td>
+                <td>
+                    <a class="btn"
+                    href="/edit/{{ order[0] }}">Edit</a>
 
-                <form action="/delete/{{ order[0] }}"
-                method="POST" style="display:inline;">
-                    <button type="submit">Delete</button>
-                </form>
-            </td>
-        </tr>
-        {% endfor %}
-
+                    <form action="/delete/{{ order[0] }}"
+                    method="POST" style="display:inline;">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
     </table>
 
 </div>
+
+<script>
+let lastOrderId = {{ latest_order_id }};
+let soundEnabled = false;
+let newCount = 0;
+
+document.getElementById("enableSound").addEventListener("click", function() {
+    if (!("speechSynthesis" in window)) {
+        document.getElementById("soundStatus").innerText =
+            "आपका Browser voice sound support नहीं करता।";
+        return;
+    }
+
+    soundEnabled = true;
+
+    let test = new SpeechSynthesisUtterance("Sound enabled");
+    test.lang = "en-US";
+
+    window.speechSynthesis.speak(test);
+
+    document.getElementById("soundStatus").innerText =
+        "Order notification sound चालू है 🔊";
+
+    this.innerText = "Sound Enabled ✓";
+});
+
+function speakNewOrder() {
+    if (!soundEnabled) return;
+
+    let message = new SpeechSynthesisUtterance(
+        "New Order Received!"
+    );
+
+    message.lang = "en-US";
+    message.rate = 0.9;
+    message.volume = 1;
+
+    window.speechSynthesis.speak(message);
+}
+
+async function checkNewOrders() {
+    try {
+        let response = await fetch(
+            "/new_orders?after=" + lastOrderId
+        );
+
+        if (!response.ok) return;
+
+        let data = await response.json();
+
+        for (let order of data.orders) {
+            lastOrderId = Math.max(lastOrderId, order.id);
+
+            newCount++;
+
+            document.getElementById("newCount").innerText =
+                newCount;
+
+            speakNewOrder();
+
+            let tbody = document.getElementById("ordersBody");
+            let row = document.createElement("tr");
+
+            let values = [
+                order.id,
+                order.customer,
+                order.product,
+                order.quantity
+            ];
+
+            values.forEach(value => {
+                let cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            let actionCell = document.createElement("td");
+
+            let editLink = document.createElement("a");
+            editLink.className = "btn";
+            editLink.href = "/edit/" + order.id;
+            editLink.textContent = "Edit";
+
+            actionCell.appendChild(editLink);
+            row.appendChild(actionCell);
+
+            tbody.prepend(row);
+        }
+
+    } catch (error) {
+        console.log("Order notification error:", error);
+    }
+}
+
+setInterval(checkNewOrders, 5000);
+</script>
 
 </body>
 </html>
