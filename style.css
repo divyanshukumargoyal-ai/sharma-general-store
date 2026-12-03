@@ -1,1 +1,191 @@
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;color:#17202a;background:#fff;line-height:1.6}.container{width:min(1120px,92%);margin:auto}.header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:21px;font-weight:800;text-decoration:none;color:#17202a}.logo span{color:#1e9e62}nav{display:flex;gap:28px}nav a{color:#333;text-decoration:none;font-weight:600}.menu{display:none;border:0;background:none;font-size:25px}.hero{background:linear-gradient(135deg,#f0fff7,#fff);padding:90px 0}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center}.tag{color:#1e9e62;font-size:13px;font-weight:800;letter-spacing:2px;margin-bottom:10px}.hero h1{font-size:54px;line-height:1.08;margin-bottom:20px}.hero h1 span{color:#1e9e62}.hero-text{font-size:18px;color:#667085;max-width:600px}.buttons{display:flex;gap:12px;margin:28px 0}.btn{display:inline-block;padding:13px 22px;border-radius:9px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:15px}.primary{background:#1e9e62;color:#fff}.secondary{background:#fff;color:#1e9e62;border:1px solid #1e9e62}.features{display:flex;gap:18px;flex-wrap:wrap;color:#475467;font-size:14px}.hero-card{background:#fff;border-radius:24px;padding:45px 30px;text-align:center;box-shadow:0 18px 50px #00000012;border:1px solid #edf2ef}.cart-icon{font-size:85px;margin-bottom:15px}.hero-card h3{font-size:25px}.offer{margin-top:20px;background:#e9f8ef;color:#18794e;padding:12px;border-radius:10px;font-weight:700}.section{padding:80px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}.section h2{font-size:36px}.section-head>p{color:#667085}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product{padding:22px;border:1px solid #e8ece9;border-radius:16px;background:#fff;box-shadow:0 8px 25px #00000008}.product-img{height:130px;background:#f5faf7;border-radius:12px;display:grid;place-items:center;font-size:65px;margin-bottom:18px}.product h3{font-size:20px}.product p{color:#667085}.product strong{display:block;font-size:20px;margin:8px 0 14px;color:#1e9e62}.product button{width:100%;padding:11px;border:0;border-radius:8px;background:#17202a;color:#fff;font-weight:700;cursor:pointer}.about{background:#f7faf8}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}.about-art{min-height:300px;border-radius:25px;background:#dff5e8;display:grid;place-items:center;font-size:120px}.about p:not(.tag){color:#667085;font-size:17px}.stats{display:flex;gap:35px;margin-top:30px}.stats div{display:flex;flex-direction:column}.stats b{font-size:25px;color:#1e9e62}.stats span{color:#667085}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}.contact-card,form{padding:28px;border:1px solid #e8ece9;border-radius:16px}.contact-card h3{margin:10px 0 4px}.contact-card p{color:#667085}.contact-card h3:first-child{margin-top:0}form{display:flex;flex-direction:column;gap:14px}input,textarea{width:100%;padding:14px;border:1px solid #d8dfda;border-radius:8px;font:inherit}textarea{resize:vertical}footer{background:#17202a;color:#fff;padding:30px 0}.footer{display:flex;justify-content:space-between;gap:20px}.footer p{color:#b8c0c8}@media(max-width:760px){nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:20px;flex-direction:column;gap:15px;border-bottom:1px solid #eee}.nav.open nav{display:flex}.menu{display:block}.hero{padding:60px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:40px}.products{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head>p{margin-top:8px}.footer{flex-direction:column}}@media(max-width:480px){.products{grid-template-columns:1fr}.features{display:block}.features div{margin:5px 0}}
+
+/* Goyal Kirana Store - Modern Design */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f8f5;
+    color: #26352b;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #087b45, #16a05d);
+    color: white;
+    padding: 28px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: white;
+}
+
+header p {
+    margin-top: 5px;
+    color: #e6ffef;
+}
+
+/* Navigation */
+nav {
+    background: #075d37;
+    padding: 15px 10px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #b7ffce;
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #087b45;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 26px;
+}
+
+/* Forms */
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0 20px;
+    border: 1px solid #d8e5dc;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    background: #fbfdfb;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #16a05d;
+    box-shadow: 0 0 0 3px #16a05d20;
+}
+
+/* Buttons */
+button, .btn {
+    display: inline-block;
+    background: #0b914f;
+    color: white;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    background: #075d37;
+    transform: translateY(-2px);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+th, td {
+    border-bottom: 1px solid #e6eee8;
+    padding: 14px;
+    text-align: center;
+}
+
+th {
+    background: #087b45;
+    color: white;
+}
+
+tr:hover {
+    background: #f0faf3;
+}
+
+/* Product Cards - when product-card class is used */
+.product-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+/* Footer */
+footer {
+    background: #075d37;
+    text-align: center;
+    padding: 22px;
+    color: white;
+    margin-top: 50px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+        font-size: 14px;
+    }
+
+    .container {
+        width: 94%;
+        padding: 18px;
+        margin: 20px auto;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px 5px;
+    }
+
+    button, .btn {
+        padding: 11px 15px;
+    }
+}
