@@ -1,46 +1,68 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Goyal Kirana Store</title>
-
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
 <header>
-    <h1>Goyal Kirana Store</h1>
-    <p>Your Trusted Local Store</p>
+    <h1>🛒 Goyal Kirana Store</h1>
+    <p>Your Trusted Online Grocery Store</p>
 </header>
 
 <nav>
     <a href="/">Home</a>
+    <a href="/products">All Products</a>
+    <a href="/cart">🛒 My Cart</a>
     <a href="/orders">View Orders</a>
 </nav>
 
 <div class="container">
 
-    <h2>Place Your Order</h2>
+    <h2>Welcome to Goyal Kirana Store</h2>
+    <p>Fresh Products at Best Prices!</p>
 
-    <form action="/order" method="POST">
+    <h2 style="margin-top:30px;">Our Products</h2>
 
-        <label>Customer Name:</label>
-        <input type="text" name="customer"
-        placeholder="Enter your name" required>
+    <div class="product-grid">
 
-        <label>Product Name:</label>
-        <input type="text" name="product"
-        placeholder="Enter product name" required>
+        {% for product in products %}
+        <div class="product-card">
 
-        <label>Quantity:</label>
-        <input type="number" name="quantity"
-        min="1" placeholder="Enter quantity" required>
+            {% if product[4] %}
+    <img src="{{ url_for('static', filename='uploads/' + product[4]) }}"
+         alt="{{ product[1] }}"
+         class="product-image">
+{% else %}
+    <div class="product-icon">🛍️</div>
+{% endif %}
 
-        <button type="submit">Place Order</button>
+            <h3>{{ product[1] }}</h3>
 
-    </form>
+            <p class="product-price">₹{{ "%.2f"|format(product[2]) }}</p>
+
+            <p>Available Stock: {{ product[3] }}</p>
+
+            {% if product[3] > 0 %}
+            <form action="/add_to_cart/{{ product[0] }}" method="POST">
+                <button type="submit" class="btn">
+                    Add to Cart 🛒
+                </button>
+            </form>
+            {% else %}
+            <button disabled>Out of Stock</button>
+            {% endif %}
+
+        </div>
+        {% else %}
+        <p>No products available right now.</p>
+        {% endfor %}
+
+    </div>
 
 </div>
 
@@ -50,4 +72,3 @@
 
 </body>
 </html>
-
