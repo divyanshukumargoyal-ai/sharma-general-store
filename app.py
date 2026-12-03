@@ -1,8 +1,12 @@
 
 from flask import Flask, render_template, request, redirect, session
+from werkzeug.utils import secure_filename
 import sqlite3
+import os
 
 app = Flask(__name__)
+app.config["UPLOAD_FOLDER"] = "static/uploads"
+os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 app.secret_key = "sharma_store_secret_key"
 
 def connect_db():
@@ -36,13 +40,25 @@ def create_table():
 
     con.commit()
     con.close()
+        cur.execute("PRAGMA table_info(products)")
+    columns = [column[1] for column in cur.fetchall()]
+
+    if "image" not in columns:
+        cur.execute("ALTER TABLE products ADD COLUMN image TEXT")
 
 
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    con = connect_db()
+    cur = con.cursor()
 
+    cur.execute("SELECT * FROM products ORDER BY name")
+    products = cur.fetchall()
+
+    con.close()
+
+    return render_template("index.html", products=products)
 
 @app.route("/order", methods=["POST"])
 def order():
@@ -79,6 +95,7 @@ def show_orders():
 # Add Product Page
 
 # Add Product Page
+
 @app.route("/add_product", methods=["GET", "POST"])
 def add_product():
 
@@ -87,12 +104,19 @@ def add_product():
         price = float(request.form["price"])
         quantity = int(request.form["quantity"])
 
+        image = request.files.get("image")
+        filename = ""
+
+        if image and image.filename:
+            filename = secure_filename(image.filename)
+            image.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
+
         con = connect_db()
         cur = con.cursor()
 
         cur.execute(
-            "INSERT INTO products (name, price, quantity) VALUES (?, ?, ?)",
-            (name, price, quantity)
+            "INSERT INTO products (name, price, quantity, image) VALUES (?, ?, ?, ?)",
+            (name, price, quantity, filename)
         )
 
         con.commit()
@@ -101,6 +125,7 @@ def add_product():
         return redirect("/products")
 
     return render_template("add_product.html")
+
 
 
 
@@ -392,9 +417,9 @@ def delete_order(id):
 
     return redirect("/orders")
 
-create_table()
 
 if __name__ == "__main__":
+    create_table()
     app.run(debug=True)
 
 
