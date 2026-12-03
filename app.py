@@ -14,6 +14,7 @@ def connect_db():
 
 
 
+
 def create_table():
     con = connect_db()
     cur = con.cursor()
@@ -38,13 +39,15 @@ def create_table():
         )
     """)
 
-    con.commit()
-    con.close()
+    # Add image column if it does not exist
     cur.execute("PRAGMA table_info(products)")
     columns = [column[1] for column in cur.fetchall()]
 
     if "image" not in columns:
         cur.execute("ALTER TABLE products ADD COLUMN image TEXT")
+
+    con.commit()
+    con.close()
 
 
 
@@ -422,5 +425,6 @@ create_table()
 
 if __name__ == "__main__":
     app.run(debug=True)
+
 
 
