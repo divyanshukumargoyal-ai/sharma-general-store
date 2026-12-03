@@ -10,8 +10,13 @@ app.config["UPLOAD_FOLDER"] = "static/uploads"
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 app.secret_key = os.environ.get("SECRET_KEY", "local-development-key-change-before-deploy")
 
+
 def connect_db():
-    ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME")
+    return sqlite3.connect("store.db")
+
+
+# Admin Login Details
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 
 
@@ -42,6 +47,13 @@ def admin_login():
         )
 
     return render_template("admin_login.html")
+
+
+@app.route("/admin_logout")
+def admin_logout():
+    session.pop("admin_logged_in", None)
+    return redirect("/admin_login")
+
 
 
 @app.route("/admin_logout")
