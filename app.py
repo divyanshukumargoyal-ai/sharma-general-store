@@ -2,8 +2,8 @@
 from flask import Flask, render_template, request, redirect, session, jsonify
 from werkzeug.utils import secure_filename
 from functools import wraps
-import sqlite3
 import os
+import psycopg2
 
 app = Flask(__name__)
 app.config["UPLOAD_FOLDER"] = "static/uploads"
@@ -11,8 +11,51 @@ os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 app.secret_key = os.environ.get("SECRET_KEY", "local-development-key-change-before-deploy")
 
 
+class CursorAdapter:
+    def __init__(self, cursor):
+        self.cursor = cursor
+
+    def execute(self, query, params=None):
+        query = query.replace("?", "%s")
+        self.cursor.execute(query, params or ())
+        return self
+
+    def fetchone(self):
+        return self.cursor.fetchone()
+
+    def fetchall(self):
+        return self.cursor.fetchall()
+
+
+class ConnectionAdapter:
+    def __init__(self, connection):
+        self.connection = connection
+
+    def cursor(self):
+        return CursorAdapter(self.connection.cursor())
+
+    def commit(self):
+        self.connection.commit()
+
+    def rollback(self):
+        self.connection.rollback()
+
+    def close(self):
+        self.connection.close()
+
+
 def connect_db():
-    return sqlite3.connect("store.db")
+    database_url = os.environ.get("DATABASE_URL")
+
+    if not database_url:
+        raise RuntimeError("DATABASE_URL environment variable missing")
+
+    connection = psycopg2.connect(
+        database_url,
+        sslmode="require"
+    )
+
+    return ConnectionAdapter(connection)
 
 
 # Admin Login Details
@@ -54,7 +97,6 @@ def admin_login():
 def admin_logout():
     session.pop("admin_logged_in", None)
     return redirect("/admin_login")
-    return sqlite3.connect("store.db")
 
 
 
@@ -63,35 +105,33 @@ def create_table():
     con = connect_db()
     cur = con.cursor()
 
-    # Orders Table
     cur.execute("""
         CREATE TABLE IF NOT EXISTS orders (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id SERIAL PRIMARY KEY,
             customer TEXT,
             product TEXT,
             quantity INTEGER
         )
     """)
 
-    # Products Table
     cur.execute("""
         CREATE TABLE IF NOT EXISTS products (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id SERIAL PRIMARY KEY,
             name TEXT,
-            price REAL,
-            quantity INTEGER
+            price DOUBLE PRECISION,
+            quantity INTEGER,
+            image TEXT
         )
     """)
 
-    # Add image column if it does not exist
-    cur.execute("PRAGMA table_info(products)")
-    columns = [column[1] for column in cur.fetchall()]
-
-    if "image" not in columns:
-        cur.execute("ALTER TABLE products ADD COLUMN image TEXT")
+    cur.execute("""
+        ALTER TABLE products
+        ADD COLUMN IF NOT EXISTS image TEXT
+    """)
 
     con.commit()
     con.close()
+    
 
 
 
@@ -443,7 +483,7 @@ def checkout():
 
             con.commit()
 
-        except (ValueError, sqlite3.Error) as e:
+        except (ValueError, psycopg2.Error) as e:
             con.rollback()
             con.close()
             return str(e), 400
@@ -451,13 +491,14 @@ def checkout():
         con.close()
         session.pop("cart", None)
 
-        return redirect("/orders")
+        return redirect("/")
 
     return render_template("checkout.html")
 
 
 # Edit order page
 @app.route("/edit/<int:id>")
+@admin_required
 def edit_order(id):
     con = connect_db()
     cur = con.cursor()
@@ -475,6 +516,7 @@ def edit_order(id):
 
 # Update order
 @app.route("/update/<int:id>", methods=["POST"])
+@admin_required
 def update_order(id):
     customer = request.form["customer"]
     product = request.form["product"]
@@ -497,6 +539,7 @@ def update_order(id):
 
 # Delete order
 @app.route("/delete/<int:id>", methods=["POST"])
+@admin_required
 def delete_order(id):
     con = connect_db()
     cur = con.cursor()
