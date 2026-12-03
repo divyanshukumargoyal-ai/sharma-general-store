@@ -1,15 +1,53 @@
 
 from flask import Flask, render_template, request, redirect, session
 from werkzeug.utils import secure_filename
+from functools import wraps
 import sqlite3
 import os
 
 app = Flask(__name__)
 app.config["UPLOAD_FOLDER"] = "static/uploads"
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
-app.secret_key = "sharma_store_secret_key"
+app.secret_key = os.environ.get("SECRET_KEY", "local-development-key-change-before-deploy")
 
 def connect_db():
+    ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+
+
+def admin_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if not session.get("admin_logged_in"):
+            return redirect("/admin_login")
+        return func(*args, **kwargs)
+    return wrapper
+
+
+@app.route("/admin_login", methods=["GET", "POST"])
+def admin_login():
+    if request.method == "POST":
+        username = request.form.get("username", "")
+        password = request.form.get("password", "")
+
+        if (ADMIN_USERNAME and ADMIN_PASSWORD
+                and username == ADMIN_USERNAME
+                and password == ADMIN_PASSWORD):
+            session["admin_logged_in"] = True
+            return redirect("/add_product")
+
+        return render_template(
+            "admin_login.html",
+            error="गलत Username या Password"
+        )
+
+    return render_template("admin_login.html")
+
+
+@app.route("/admin_logout")
+def admin_logout():
+    session.pop("admin_logged_in", None)
+    return redirect("/admin_login")
     return sqlite3.connect("store.db")
 
 
@@ -100,6 +138,7 @@ def show_orders():
 # Add Product Page
 
 @app.route("/add_product", methods=["GET", "POST"])
+@admin_required
 def add_product():
 
     if request.method == "POST":
@@ -161,6 +200,7 @@ def show_products():
 
 # Edit Product
 @app.route("/edit_product/<int:id>", methods=["GET", "POST"])
+@admin_required
 def edit_product(id):
 
     con = connect_db()
@@ -197,6 +237,7 @@ def edit_product(id):
 
 # Delete Product
 @app.route("/delete_product/<int:id>", methods=["POST"])
+@admin_required
 def delete_product(id):
 
     con = connect_db()
